@@ -160,8 +160,8 @@ terraform apply -auto-approve -target module.argocd_application
   - Webhook URL: the webhook url you obtained in the [Discord](#discord) step
   - Username: `Sonarr`/`Radarr`
   - Avatar:
-    - For Sonarr use: https://avatars.githubusercontent.com/u/1082903?s=200&v=4
-    - For Radarr use: https://avatars.githubusercontent.com/u/25025331?s=200&v=4
+    - For Sonarr use: `https://avatars.githubusercontent.com/u/1082903?s=200&v=4`
+    - For Radarr use: `https://avatars.githubusercontent.com/u/25025331?s=200&v=4`
 
 ### Bazarr
 
