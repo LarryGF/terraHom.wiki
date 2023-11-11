@@ -1,0 +1,22 @@
+# TODO
+- kavita
+- Add loki documentation
+- Airlock Microgateway
+- linkerd
+- k8tz
+- k8s-scanner
+- Dex not working
+- Explain plex external setup
+- Explain traefik automatic ip addition to whitelist
+- Add storage documentation and explain how the PVCs get created from ansible and ansible hosts
+- Explain how to configure multiple media volumes to plex/sabnzbd
+- Explain Lunasea setup
+- Finish samba setup
+- Gameyfin
+- consider external-dns
+- Explain multi-cloud cluster setup in ansible (longhorn not working)
+- explain authelia and elastic mail setup
+- Nextcloud docs, apps:
+  - deck
+  - auditing/loging
+- Explain which apps are getting volumes from applications.yaml
