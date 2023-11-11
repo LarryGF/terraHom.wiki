@@ -8,17 +8,15 @@
     "exclude": [],
     "order": [
       "Home.md",
-      "Installation.md",
+      "Install.md",
       "Post-Install.md",
-      "Variables.md",
-      "Applications.md",
       "Troubleshooting.md",
       "Contributing.md",
       "Useful.md",
       "TODO.md"
     ]
   },
-  "separator": ":-",
+  "separator": "_",
   "linkTemplate": "./%s",
   "menuFile": "_Sidebar.md",
   "multilang": false,
