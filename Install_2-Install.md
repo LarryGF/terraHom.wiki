@@ -195,7 +195,7 @@ Navigate to the Variables page to view and edit these variables as shown below:
 
 ![homControl variables](./images/homControl-variables.png)
 
-For details on each variable's function, refer to [here](./docs/Variables.md). If it's your first time deploying the modules, you can skip the `Api Keys` section since these need to be filled after the services have been deployed.
+For details on each variable's function, refer to [here](./Variables). If it's your first time deploying the modules, you can skip the `Api Keys` section since these need to be filled after the services have been deployed.
 
 To save your variable configurations, click Save changes, which will either create or update the `terraform.tfvars.json` file.
 
@@ -266,7 +266,7 @@ Here's what you need to know about each module:
 
    - Each application in the repo should work out of the box and they come pre-configured to work fine in this particular environment, so they should work well together. Of course, they come with a highly opinionated configuration, so you're always free to make any changes.
 
-   You can read the [Applications](./docs/Applications.md) file to find out what each application does and which ones are enabled by default.
+   You can read the [Applications](./Applications) file to find out what each application does and which ones are enabled by default.
 
    It is worth noting that the helm charts deployed as part of the `base` module won't be visible in `ArgoCD` since they weren't created using `Applications` but directly installed using helm charts from `Terraform`. The same thing happens with the `PersistentVolumes` and `PersistentVolumeClaims`, they are not visible as a resource in `ArgoCD` since they were created from `Terraform` and are just being referenced as an existing `PVC` in the helm values file, but they will be visible from `Longhorn`'s UI.
 
