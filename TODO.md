@@ -16,6 +16,7 @@
 - Gameyfin
 - consider external-dns
 - Explain multi-cloud cluster setup in ansible (longhorn not working)
+- Add cronjob to update traefik whitelist with public ip
 - explain authelia and elastic mail setup
 - Nextcloud docs, apps:
   - deck
