@@ -22,3 +22,4 @@
   - deck
   - auditing/loging
 - Explain which apps are getting volumes from applications.yaml
+- https://github.com/stakater/Reloader
