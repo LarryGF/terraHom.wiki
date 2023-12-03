@@ -136,7 +136,7 @@ If you're planning on manually installing kubernetes or if you already have a ku
 3. Run the ansible playbook (from the root of the repo):
   
    ```bash
-   ansible-playbook ./ansible/site.yml -i ./ansible/inventory/deploy/hosts.yaml
+   ansible-playbook ./ansible/cluster.yml -i ./ansible/inventory/deploy/hosts.yaml
    ```
 
 4. Once the playbook finishes you can verify if everything is working by running:
@@ -154,7 +154,7 @@ If you're planning on manually installing kubernetes or if you already have a ku
 6. (Optional) All of the plays have been tagged, so, if you want to make any changes and don't want to run everything again you can just run plays matching specific tags:
   
    ```bash
-   ansible-playbook ./ansible/site.yml -i ./ansible/inventory/deploy/hosts.yaml --tags kubernetes,download
+   ansible-playbook ./ansible/cluster.yml -i ./ansible/inventory/deploy/hosts.yaml --tags kubernetes,download
    
    ```
 

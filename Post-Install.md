@@ -19,6 +19,8 @@ These are the steps you need to follow after you've finished the infrastructure 
     - [Bazarr](#bazarr)
     - [Mylar](#mylar)
     - [Adult Content](#adult-content)
+  - [Comics](#comics)
+    - [Kavita](#kavita)
   - [Players](#players)
     - [Plex/Ombi](#plexombi)
     - [Jellyfin](#jellyfin)
@@ -188,6 +190,22 @@ enable api key for prowlarr
 ### Adult Content
 
 Adult content is provided using [Whisparr](https://wiki.servarr.com/whisparr), this won't be enabled by default, if you want to be able to download adult cotent, you will have to add the `whisparr` config manually to the `applications.yaml`
+
+## Comics
+
+### Kavita
+
+Kavita will automatically create folders under the default `media` PVC, one for each type of library:
+
+- `data/kavita/comics`
+- `data/kavita/manga`
+- `data/kavita/books`
+
+Once it's up and running you can access kavita and:
+
+- Settings
+- Libraries
+- Add library  
 
 ## Players
 

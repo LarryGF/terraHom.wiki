@@ -33,6 +33,7 @@
       - [Homepage showing error fetching widget information](#homepage-showing-error-fetching-widget-information)
     - [Plex not authorized user](#plex-not-authorized-user)
     - [ZeroTier not installing](#zerotier-not-installing)
+    - [Flood errors](#flood-errors)
   - [Restoring duplicati](#restoring-duplicati)
 
 ## General
@@ -331,4 +332,9 @@ to fix this you can run:
 ```bash
 sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 1657198823E52A61
 ```
+
+### Flood errors
+
+The error message rtorrent: Error in option file: ~/.rtorrent.rc:9: No such file or directory indicates that rtorrent is unable to find or access the specified configuration file or a directory referenced within it
+
 ## Restoring duplicati
