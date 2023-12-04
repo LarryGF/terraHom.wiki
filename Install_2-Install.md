@@ -61,6 +61,10 @@ If you're planning on manually installing kubernetes or if you already have a ku
 
     # ZeroTier network ID for node communication.
     zerotier_network_id: "1234567890abcdef" # Example network ID.
+
+    # Debian version to use in the nodes
+    default_debian_version: bullseye
+
     ```
 
 2. Create `ansible/inventory/deploy/hosts.yaml` with the following:
@@ -93,6 +97,7 @@ If you're planning on manually installing kubernetes or if you already have a ku
          ansible_user: admin # Replace with the actual username.
          ansible_become_pass: secret # Replace with the actual sudo password.
          priority: low # Node priority for orchestration.
+         debian_version: bookworm # Custom debian version to use for this particular node
          k3s_node_external_ip: 10.242.x.z # Required for multi-cloud clusters, typically used with ZeroTier.
          disks: [] # List of disk configurations for the node.
        elodin:
@@ -133,8 +138,12 @@ If you're planning on manually installing kubernetes or if you already have a ku
    - If `zerotier` is configured, `k3s_node_external_ip` should be set to the node's IP within the ZeroTier network. This IP will be used for cross-node communication within the overlay network, allowing services to communicate across different clouds or data centers as if they were in the same local network.
    - The priority should be one of [critical,high,low]
 
-3. Run the ansible playbook (from the root of the repo):
-  
+3. Run the ansible playbook
+
+   The main playbook does a lot of stuff in the background for you to make sure everything will run smoothly, and some of it will be configured from the variables and the `hosts.yaml`, but most of it will happen automatically, so bear in mind it will take some time to run, especially if you are upgrading the installed distro, or if it detects a graphics card, since it will automatically install the drivers and this takes a while. Long story short: wait for it to finish and trust the process.
+
+   You must run the following command from the root of the repo:
+
    ```bash
    ansible-playbook ./ansible/cluster.yml -i ./ansible/inventory/deploy/hosts.yaml
    ```
