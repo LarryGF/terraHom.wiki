@@ -295,6 +295,10 @@ As you can see in the picture you can:
 - Modify which applications are going to be deployed:
   - By clicking on the `Deploy` check-mark of each application you control if they get deployed or not
   - Change the namespace to which they will be deployed
+  - Select if you want to pass a GPU to the application
+    - `none` doesn't pass a GPU to the application
+    - `amd` passes the AMD GPU to the application. The `amd-gpu` app needs to be deployed, and the priority needs to match an AMD GPU capable node
+    - `intel` passes the Intel GPU to the application. The `intel-gpu` and `node-feature-discovery` apps need to be deployed, and the priority needs to match an Intel GPU capable node
   - Change their "priority". This is just a `nodeSelector` that forces them to run in nodes with a matching priority
   - Under the `Volumes` section you can enable/disable the creation of predefined persistent volumes
 

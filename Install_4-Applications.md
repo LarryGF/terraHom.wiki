@@ -4,7 +4,6 @@ Below is a table with all of the applications included in the repo
 
 | Name                    | Description                                                                                                           | Enabled by Default |
 |-------------------------|-----------------------------------------------------------------------------------------------------------------------|--------------------|
-| media                   | Provides storage for media files (this just creates a Longhorn PV and PVC)                                            | false              |
 | grafana                 | Monitoring and observability platform that integrates with Prometheus.                                                 | false              |
 | kube-prometheus-stack   | Set of Grafana, Prometheus & Alertmanager for Kubernetes monitoring.                                                  | false              |
 | kwatch                  | Kubernetes watcher that sends notifications to various platforms.                                                      | false              |
@@ -31,3 +30,17 @@ Below is a table with all of the applications included in the repo
 | portainer               | GUI management tool for Docker and Kubernetes.                                                                       | false              |
 | kubeview                | Web-based UI to visualize the topological relationships of resources within a Kubernetes cluster.                      | false              |
 | renovate                | Automated dependency update tool that integrates with various platforms including GitHub.                              | false              |
+| amd-gpu                 | AMD GPU Plugin                                                                                                | true |
+| dex                     | OpenID Connect (OIDC) and OAuth 2.0 identity and federation provider.                                                 | false              |
+| filebrowser             | Web file browser that allows managing files and directories from a web browser.                                       | true               |
+| gow                     | Games on Whales (Work in Progress)                                                                                                  | false |
+| intel-gpu               | Intel GPU Plugin                                                                                               | true |
+| jellyfin                | Media server for streaming to devices.                                                                                | true |
+| kargo                   | Argo CI/CD on steroid (still on alpha)                                                                                                  | false |
+| kavita                  | Digital library platform for personal media.                                                                          | true |
+| loki                    | A horizontally-scalable, highly-available, multi-tenant log aggregation system inspired by Prometheus.                 | false              |
+| nextcloud               | Self-hosted productivity platform offering collaboration functionalities.                                            | true |
+| node-feature-discovery  | Kubernetes add-on to detect and advertise hardware features to the scheduler.                                        | true |
+| rancher                 | Complete container management platform for Kubernetes operations.                                                     | true |
+| samba                   | Free software re-implementation of the SMB networking protocol. (Work in Progress)                                                      | false |
+| whisparr                | Spicy Sonarr (needs to be manually enabled)                                                                                                   | false |
