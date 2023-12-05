@@ -183,14 +183,16 @@ The homControl application, built on streamlit, is designed to run inside a Dock
 
 Executing this script will:
 
-- Install the Python dependencies to run the script
 - Execute the ./scripts/python/homControl.py script, which will:
   - Check for any running instances of homControl, terminate and remove them if found.
-  - Build a fresh homControl Docker image, then run the container and open the app in your browser.
+  - Pull the `larrygf/homControl` image, then run the container and open the app in your browser.
+  - The `larrygf/homControl` gets pushed automatically to Dockerhub on changes to the application.
 
 Once launched, you'll be greeted with the homControl landing page as shown below:
 
 ![homControl landing page](./images/homControl.png)
+
+(Optional) In case you want to test your own changes to the app, you can run `./homControl.sh --build`, which will build a fresh homControl Docker image and run it locally instead of the one available in Dockerhub.
 
 #### Setting up Variables
 
