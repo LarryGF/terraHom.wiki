@@ -35,6 +35,8 @@ Below is a table with all of the terraform variables
    |              | api_keys.authelia_SESSION_ENCRYPTION_KEY | Session encryption key for Authelia |
    |              | api_keys.authelia_STORAGE_ENCRYPTION_KEY | Storage encryption key for Authelia |
    |              | api_keys.crowdsec_enrollment_key         | Enrollment key for CrowdSec |
+   |              | api_keys.authentik_secret_key         | Authentik 50 Char Key |
+   |              | api_keys.authentik_postgresql_password         | Authentik PSQL Password |
    | Components   | use_sandbox                              | Boolean to determine if sandbox environment is created |
    |              | use_longhorn                             | Boolean to determine if Longhorn is used |
 
