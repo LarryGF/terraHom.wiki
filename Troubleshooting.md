@@ -6,6 +6,7 @@
   - [Table of contents](#table-of-contents)
   - [General](#general)
     - [Temporary failure in name resolution](#temporary-failure-in-name-resolution)
+    - [Too many open files](#too-many-open-files)
   - [Terraform](#terraform)
     - [Terraform failed to create the resources during automated install](#terraform-failed-to-create-the-resources-during-automated-install)
     - [General Terraform errors](#general-terraform-errors)
@@ -46,11 +47,32 @@ Check the `/etc/resolv.conf` file in the hosts, it should have the following:
     nameserver 1.1.1.1
   ```
 
+### Too many open files
+
+This gives rough idea of what procesess are using most FDs:
+
+awk '
+/^Name/ {name=$2}
+/^Pid/ {pid=$2}
+/^FDSize/ {printf("%5d [%d] %s\n", $2, pid, name); nextfile}
+' /proc/*/status | sort -nr | head -20
+And more details you get with this (much slower):
+
+for i in /proc/*/fd/; do
+    count=$(ls $i | wc -l);
+    pid=$(echo $i|cut -d/ -f3);
+    cmd=$(tr '\0' ' ' < ${i%/fd/}/cmdline);
+    echo "$count [$pid] $cmd";
+done | sort -nr | head -20
+(You can just copy-paste above things to shell. You need root to see info for all commands.)
+
+This shouldn't happen too often since in the ansible `basic` role there's a `Increase system watchers` task that increases both `fs.inotify.max_user_instances` and `fs.inotify.max_user_watches`, you can tweak those values if you need them higher.
+
 ## Terraform
 
 ### Terraform failed to create the resources during automated install
 
-It's most likely that you have missing or wrong variables. Look at the output of the command, maybe you missed a module 😉.
+It's most likely that you have missing or wrong variables. Look at the output of the command, maybe you missed a module.
 If you're sure that you have all the correct variables, try to run the command again, it might be a temporary issue, this is still a work in progress and there might be race conditions that I haven't found yet.
 
 ### General Terraform errors

@@ -33,6 +33,10 @@ These are the steps you need to follow after you've finished the infrastructure 
       - [Setting encryption keys](#setting-encryption-keys)
       - [Generating users](#generating-users)
       - [Validating user](#validating-user)
+    - [Authentik](#authentik)
+      - [Initial config](#initial-config)
+      - [Google Auth](#google-auth)
+      - [Creating a user](#creating-a-user)
     - [Nordvpn wireguard](#nordvpn-wireguard)
     - [Home assistant](#home-assistant)
     - [Duplicati](#duplicati)
@@ -293,6 +297,68 @@ At the moment authelia is configured to store notifications inside the pod, to v
 - Click on register
 - Go to the authelia pod (either from ArgoCD's terminal feature or using `kubectl exec`)
 - There `cat /config/notification.txt` and follow the link shown
+
+### Authentik
+
+This was based on the [brokenscript](https://github.com/brokenscripts/authentik_traefik) guide for configuring Traefik and Authentik in Docker.
+
+#### Initial config
+
+- Visit `https://authentik.${domain}/if/flow/initial-setup/` to configure username and password
+- If you want to be able to login as Admin user from Google, make sure the email you set to the `akadmin` is your Google email
+- Go to `Admin Interface` -> `Applications` -> `Providers` -> `Create`
+  - Select `Proxy Provider`
+  - Then fill with the following details:
+    - Name: Domain Forward Auth Provider
+    - Select: Forward auth (domain level)
+    - Authentication URL: `https://authentik.${domain}` (shoud be automatically populated)
+    - Cookie domain: ${domain}
+- Go to `Admin Interface` -> `Applications` -> `Application` -> `Create`
+  - Fill with the following details:
+    - Name: `Domain Forward Auth Application`. This is what appears on the Authentik user interface/dashboard
+    - Slug: domain-forward-auth-application. An internal application name, name isn't super important
+    - Provider: `Domain Forward Auth Provider`. This should match the previously created provider
+    - Launch URL: empty. Do NOT put anything in the Launch URL, it needs to autodetect since it's the catch all rule
+- Go to `Admin Interface` -> `Applications` -> `Outposts`
+  - Click on the edit button next to `authentik Embedded Outpost`
+  - Under `Integrations` select `Local Kubernetes Cluster`
+  - Click on the `Domain Forward Auth Application(Domain Forward Auth Provider)`
+  - Click on `Update`
+- This should create a `kubernetes service` named `ak-outpost-authentik-embedded-outpost` and a `Traefik middleware` named `ak-outpost-authentik-embedded-outpost`. You can always search them by executing:
+
+ ```bash
+ $ kubectl get -n authentik middlewares.traefik.io
+  NAME                                    AGE
+  ak-outpost-authentik-embedded-outpost   12m
+ $ kubectl get -n authentik svc
+  NAME                                    TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                      AGE
+  authentik-redis-headless                ClusterIP   None            <none>        6379/TCP                     35m
+  authentik-redis-master                  ClusterIP   10.43.195.177   <none>        6379/TCP                     35m
+  authentik-postgresql-headless           ClusterIP   None            <none>        5432/TCP                     35m
+  authentik-postgresql                    ClusterIP   10.43.27.225    <none>        5432/TCP                     35m
+  authentik                               ClusterIP   10.43.223.253   <none>        9300/TCP,80/TCP              35m
+  ak-outpost-authentik-embedded-outpost   ClusterIP   10.43.246.172   <none>        9000/TCP,9300/TCP,9443/TCP   23m
+ ```
+
+#### Google Auth
+
+- For enabling google auth follow [this guide](https://goauthentik.io/integrations/sources/google/)
+- For ease of use select `Link to a user with identical email address` in `User Matching mode`
+- To use the Google login in your setup follow [this guide](https://goauthentik.io/integrations/sources/general#add-sources-to-default-login-page)
+- If you want to disable user self-service registration you can check [here](https://github.com/goauthentik/authentik/discussions/1776). Basically, this means, that, since SSO login can only map to an existing user with identical email address, and we deny new users the right to self register, an admin needs to manually create a user with a matching email to the google account that you want to allow. To achieve this under `Customisation`->`Policies`->`default-source-enrollment-if-sso` edit:
+  
+  ```python
+  # This policy ensures that this flow can only be used when the user
+  # is in a SSO Flow (meaning they come from an external IdP)
+  return False
+  ```
+
+- To avoid showing the username prompt you can follow [these steps](https://github.com/goauthentik/authentik/issues/3709). Basically Ctrl+click on the user fileds in the `default-authentication-identification` to deselect all of them and only select your Google source.
+
+#### Creating a user
+
+- Go to `Directory`->`User`->`Create`
+- Set the user information, make sure the email matches the Google Account for the new user you want to register
 
 ### Nordvpn wireguard
 
