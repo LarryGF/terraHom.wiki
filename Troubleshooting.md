@@ -32,6 +32,7 @@
       - [Unauthorized](#unauthorized)
     - [HomePage](#homepage)
       - [Homepage showing error fetching widget information](#homepage-showing-error-fetching-widget-information)
+    - [Plex database dying](#plex-database-dying)
     - [Plex not authorized user](#plex-not-authorized-user)
     - [ZeroTier not installing](#zerotier-not-installing)
     - [Flood errors](#flood-errors)
@@ -327,6 +328,10 @@ This could happening because various reasons, some of the more common are below:
   - You are using the wrong widget hostname: Prefer using the internal service name, something in the form `{service_name}.{namespace}.svc.cluster.local`
   - You are using the wrong port: Verify that you are using the correct port for the servie, you can check which ports are available by runnning `kubectl get svc -A`
 - The IP address for the homepage pod is not whitelisted in traefik middleware (which will cause a 403 error), you can do this by adding the flannel subnets to `source_range` variable in `terraform.tfvars`, usually will be something like : `"10.42.0.0/24,10.42.1.0/24(...)"`
+
+### Plex database dying
+
+It's a weird error and you might want to go to Plex forum for troubleshooting steps buuuut, if you're using Longhorn and the config volume is mounted as "ReadwriteMnay", it will mount it as NFS instead of ISCSI, and PLex uses SQLite, which is a no no with NFS.
 
 ### Plex not authorized user
 
