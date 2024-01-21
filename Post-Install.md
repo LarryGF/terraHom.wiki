@@ -39,6 +39,7 @@ These are the steps you need to follow after you've finished the infrastructure 
       - [Creating a user](#creating-a-user)
     - [Nordvpn wireguard](#nordvpn-wireguard)
     - [Home assistant](#home-assistant)
+    - [Argo Workflows](#argo-workflows)
     - [Duplicati](#duplicati)
 
 ## Notifications
@@ -373,6 +374,16 @@ Check everything (it’s optional) and click Submit.
 You will see a code. Note it down or copy it and click on the URL displayed.
 Sign in to your GitHub profile and paste or type the code. Click Continue.
 Click the Authorize HACS button.
+
+### Argo Workflows
+
+After the argo-workflows app is installed it will require authentication. By default `argo-workflows` uses the token of a previosuly existing `ServiceAccount` to authenticate against the kubernetes API server, a read-only `ServiceAccount` is created by default and its token is stored in a secret. In order to obtain the credentials needed to login to the UI you need to:
+
+```bash
+echo "Bearer $(kubectl get secrets -n gitops workflow-admin.service-account-token -o jsonpath="{.data.token}" | base64 -d)"
+```
+
+And then paste it in the UI under `Client Authentication` (middle text field)
 
 ### Duplicati
 
