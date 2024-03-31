@@ -19,6 +19,8 @@ These are the steps you need to follow after you've finished the infrastructure 
     - [Bazarr](#bazarr)
     - [Mylar](#mylar)
     - [Adult Content](#adult-content)
+  - [Books](#books)
+    - [Calibre-web](#calibre-web)
   - [Comics](#comics)
     - [Kavita](#kavita)
   - [Players](#players)
@@ -195,6 +197,21 @@ enable api key for prowlarr
 ### Adult Content
 
 Adult content is provided using [Whisparr](https://wiki.servarr.com/whisparr), this won't be enabled by default, if you want to be able to download adult cotent, you will have to add the `whisparr` config manually to the `applications.yaml`
+
+## Books
+
+### Calibre-web
+
+- Default user is `admin` and password is `admin123` it should be passed on the `calibre_web_key` key in the `api_keys` variable
+- Run this command:
+  
+  ```bash
+  curl -L https://github.com/janeczku/calibre-web/raw/master/library/metadata.db -o metadata.db && kubectl cp metadata.db $(kubectl get pods -n services -l app.kubernetes.io/name=calibre-web -o jsonpath="{.items[0].metadata.name}"):downloads/calibre/metadata.db -n services && kubectl exec -n services $(kubectl get pods -n services -l app.kubernetes.io/name=calibre-web -o jsonpath="{.items[0].metadata.name}") -- chown 1001:1001 /downloads/calibre/metadata.db && rm metadata.db
+  ```
+
+- Go to the calibre-web UI under `https://calibre.{your domain}` login using the credentials
+- Go to: Admin -> Edit Basic Configuration -> Feature Configuration -> Enable Uploads, also Enable Anonymous browsing (this has to be enabled because keeps going 401 on /opds endpoint)
+- The opds url is `https://calibre.{your domain}/opds`, you can use this in your Moon Reader
 
 ## Comics
 
