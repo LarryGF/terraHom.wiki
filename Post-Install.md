@@ -211,6 +211,7 @@ Adult content is provided using [Whisparr](https://wiki.servarr.com/whisparr), t
 
 - Go to the calibre-web UI under `https://calibre.{your domain}` login using the credentials
 - Go to: Admin -> Edit Basic Configuration -> Feature Configuration -> Enable Uploads, also Enable Anonymous browsing (this has to be enabled because keeps going 401 on /opds endpoint)
+- Go to the users page and grant upload/download permissions to the Guest user
 - The opds url is `https://calibre.{your domain}/opds`, you can use this in your Moon Reader
 
 ## Comics
